@@ -1,0 +1,7 @@
+{
+  "commitment_identity_controls": 9,
+  "correct_two_member_refresh_arms": 3,
+  "printed_order_mismatch_detected": true,
+  "cohort_loaded": false,
+  "phase": "before cohort execution"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "independently_checked",
+  "cases": 128,
+  "state_transitions_checked": 12452,
+  "message_bit_probes_checked": 188396,
+  "scope": "Exact algebraic conformance and API counts; no cryptographic security or lattice implementation validation"
+}

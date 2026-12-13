@@ -1,0 +1,8 @@
+{
+  "cases": 128,
+  "operations_per_correct_arm": 4096,
+  "correct_arms": 3,
+  "diagnostic_arms": 1,
+  "input_sha256": "83bad3ddb6f070c5367a1b5b689eded47f585f3e12ad0a379def76427a60c8ea",
+  "state": "terminal"
+}
