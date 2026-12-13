@@ -1,0 +1,7 @@
+{
+  "cases": 128,
+  "operations": 4096,
+  "sha256": "83bad3ddb6f070c5367a1b5b689eded47f585f3e12ad0a379def76427a60c8ea",
+  "generator_sha256": "354f60804314c47c8804d8c145017bd024870cb825e52ddbdf2b5fa6a3b6efc7",
+  "cohort_type": "authored exact-algebra conformance; no secure crypto parameters"
+}

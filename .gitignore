@@ -4,3 +4,5 @@ __pycache__/
 sources/*.pdf
 sources/paper.txt
 sources/*.png
+sources/mirror-paper.txt
+sources/version-text-diff.txt
