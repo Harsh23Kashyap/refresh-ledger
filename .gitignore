@@ -6,3 +6,4 @@ sources/paper.txt
 sources/*.png
 sources/mirror-paper.txt
 sources/version-text-diff.txt
+results/fresh/
