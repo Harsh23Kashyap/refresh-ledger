@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect snapshot consistency and local preparation reuse in an executable group-key refresh study."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Refresh Ledger — inspect the state behind a refresh</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to trace review</a>
+    <header>
+      <a class="brand" href="#"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M6 8h20v16H6zM12 3v10m8 6v10M3 16h10m6 0h10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          /></svg
+        >Refresh Ledger</a
+      >
+      <nav aria-label="Primary">
+        <a href="#workbench">Trace review</a><a href="#research">Research</a
+        ><a href="https://github.com/Harsh23Kashyap/refresh-ledger"
+          >Repository</a
+        ><button id="theme" aria-label="Switch to dark theme">Dark</button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="kicker">An implementation study in group-key refresh</p>
+        <h1>Keep the snapshot.<br />Reuse the work.</h1>
+        <div class="intro-bottom">
+          <p>
+            A sender has already prepared the next group state. Can it reuse
+            that work without changing what anyone receives?
+          </p>
+          <a class="primary" href="#workbench"
+            >Open a recorded refresh <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="result-line">
+          <strong>128 / 128</strong
+          ><span>authored cases preserved every reference output.</span
+          ><span class="scope"
+            >Insecure algebraic fixtures.<br />No security or speedup
+            claim.</span
+          >
+        </div>
+      </section>
+      <section id="workbench" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">01 / Trace review</p>
+            <h2>Which state does this call read?</h2>
+          </div>
+          <p>Recorded integer arithmetic.<br />No live cryptography.</p>
+        </div>
+        <p id="status" role="status">Loading recorded study…</p>
+        <div id="app" hidden>
+          <div class="toolbar">
+            <label
+              >Initial group size<select id="size">
+                <option value="all">All sizes</option>
+                <option value="2">2 members</option>
+                <option value="4">4 members</option>
+                <option value="8">8 members</option>
+                <option value="16">16 members</option>
+              </select></label
+            ><label>Trace<select id="case"></select></label
+            ><button id="failure">Inspect snapshot mismatch</button>
+          </div>
+          <fieldset id="policies">
+            <legend>Implementation</legend>
+            <label
+              ><input
+                type="radio"
+                name="arm"
+                value="recompute"
+              />Recompute</label
+            ><label
+              ><input type="radio" name="arm" value="hash-cache" />Hash
+              cache</label
+            ><label
+              ><input
+                type="radio"
+                name="arm"
+                value="prepared"
+                checked
+              />Prepared sender</label
+            ><label class="diagnostic"
+              ><input
+                type="radio"
+                name="arm"
+                value="printed-order"
+              />Printed-order diagnostic</label
+            >
+          </fieldset>
+          <div id="case-body" hidden>
+            <div class="trace-heading">
+              <div>
+                <p id="meta" class="kicker"></p>
+                <h3 id="step-title"></h3>
+              </div>
+              <button id="notes">Review notes</button>
+            </div>
+            <div class="scrubber">
+              <button id="previous" aria-label="Previous operation">←</button
+              ><label
+                >Operation <output id="position" for="step">1 / 32</output
+                ><input
+                  id="step"
+                  aria-label="Operation index"
+                  type="range"
+                  min="0"
+                  max="31"
+                  value="0" /></label
+              ><button id="next" aria-label="Next operation">→</button>
+            </div>
+            <p id="verdict" role="status"></p>
+            <p id="boundary" class="boundary"></p>
+            <figure class="flow">
+              <div class="flow-controls">
+                <h3>One refresh, four stages</h3>
+                <div>
+                  <button id="play">Play flow</button
+                  ><button id="advance">Next stage</button>
+                </div>
+              </div>
+              <div id="flow"></div>
+              <figcaption id="stage" aria-live="polite"></figcaption>
+            </figure>
+            <div class="review-grid">
+              <section class="members">
+                <div class="subheading">
+                  <h3>Inspect a member</h3>
+                  <label>Member<select id="member"></select></label>
+                </div>
+                <div id="member-state"></div>
+                <details>
+                  <summary>Exact group state and invariant checks</summary>
+                  <div id="checks"></div>
+                  <pre
+                    id="raw-state"
+                    tabindex="0"
+                    aria-label="Exact selected member state"
+                  ></pre>
+                </details>
+              </section>
+              <section class="work">
+                <h3>What work changed?</h3>
+                <p>
+                  Current operation, correct variants only. These are API calls,
+                  not elapsed time.
+                </p>
+                <label
+                  >Counted API<select id="metric">
+                    <option value="B_shift">B-times-shift</option>
+                    <option value="H">Hash evaluation</option>
+                    <option value="Dec">Decryption</option>
+                    <option value="Open">Opening</option>
+                    <option value="Com">Commitment</option>
+                    <option value="Enc">Encryption</option>
+                  </select></label
+                >
+                <div id="costs"></div>
+                <p id="cost-note"></p>
+                <button id="export">Export operation and review</button>
+                <p id="export-status" role="status"></p>
+              </section>
+            </div>
+            <details>
+              <summary>Exact call counts for the correct variants</summary>
+              <div
+                class="table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Current operation call counts"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Implementation</th>
+                      <th scope="col">H</th>
+                      <th scope="col">BΔ</th>
+                      <th scope="col">Dec</th>
+                      <th scope="col">Open</th>
+                      <th scope="col">Com</th>
+                      <th scope="col">Enc</th>
+                    </tr>
+                  </thead>
+                  <tbody id="count-table"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="research">
+        <p class="kicker">02 / The research</p>
+        <h2>A local optimization.<br />A strict snapshot boundary.</h2>
+        <p class="research-lead">
+          The paper’s sender computes the next mapping in UpdPK. My extension
+          keeps that private preparation for its own update, while preserving
+          the old mapping for every recipient.
+        </p>
+        <details>
+          <summary>Results and the stronger control</summary>
+          <p>
+            All128 cases ×32 operations preserved the reference’s state and
+            ciphertext under both preparation reuse and simple hash caching. The
+            independent checker reconstructed12,452 transitions and188,396
+            message-bit probes. A fresh full run produced129 byte-identical
+            files.
+          </p>
+          <div id="totals"></div>
+          <p>
+            Compared with hash caching, preparation avoids21,248 B-times-shift
+            calls and22,528 decryptions. It saves no further hash evaluations or
+            opening calls. Every party still reconstructs its aggregate opening
+            across the group. No asymptotic improvement or measured runtime gain
+            is established.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Source paper, complete reading and the equivalence argument
+          </summary>
+          <p>
+            <a href="https://eprint.iacr.org/2026/1677"
+              >Fair-Weather No More: Guaranteed Efficiency in Secure Group
+              Messaging</a
+            >, Bartusek, Bitansky, Dodis, Garg and Wu, CRYPTO2026. All74 pages
+            were read, including the formal constructions, hybrid proofs and
+            AppendixA. The paper already supplies individual refresh shifts and
+            a common-shift warning.
+          </p>
+          <p>
+            Conditional on the original primitive’s correctness, decrypting the
+            sender’s own refresh ciphertext recovers the seed it already
+            generated. Reusing that seed and next mapping therefore avoids
+            recomputation while producing the same state. Other recipients and
+            the wire message remain unchanged. The preparation belongs to one
+            sender invocation; logical object lifetime is not secure memory
+            erasure.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/refresh-ledger/blob/main/SENDER_REUSE_NOTE.md"
+              >Conditional argument</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/refresh-ledger/blob/main/PROTOCOL.md"
+              >Prospective protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/refresh-ledger/blob/main/RESULTS.md"
+              >Full results</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>What this backend cannot establish</summary>
+          <p>
+            The test backend uses q=65537, B=I₂, two-coordinate secrets, zero
+            ciphertext noise and small public fixtures. It does not instantiate
+            the paper’s matrix commitment, dimensions, decomposed-LWE assumption
+            or secure refresh parameters. It tests algebra and implementation
+            data flow. These public fixture keys must never protect real
+            messages.
+          </p>
+          <p>
+            The printed-order branch is an explicit interpretation of
+            Section6.3’s assignment order, with set/mapping notation normalized.
+            It stops at the first invariant failure. It is not an
+            author-confirmed vulnerability, a security attack or a test of
+            deployed MLS. The reference follows the preserved snapshot of
+            Construction5.10. PCRefresh, malicious/delayed traffic, security
+            proofs and production erasure are outside this study.
+          </p>
+          <p>
+            The128 authored traces cover initial groups2/4/8/16, eight seeds and
+            four schedule families. They are a finite conformance census, not
+            sampled user traffic. API counts exclude validation probes and
+            closed-form initialization. Open includes its internal arithmetic;
+            its internal commitment calculation is not counted again as a
+            standalone Com call.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · independent implementation study</span
+      ><a href="https://github.com/Harsh23Kashyap/refresh-ledger"
+        >Code and saved evidence ↗</a
+      >
+    </footer>
+    <dialog id="note-dialog">
+      <form method="dialog">
+        <h2>Review this operation</h2>
+        <p id="note-key"></p>
+        <label
+          >Your notes<textarea
+            id="note-text"
+            rows="5"
+            maxlength="5000"
+          ></textarea>
+        </label>
+        <p>Saved in this browser only; included in your export.</p>
+        <div class="dialog-actions">
+          <button value="cancel">Cancel</button
+          ><button id="save-note" value="save">Save notes</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript
+      ><p>
+        The interactive trace review needs JavaScript. The repository contains
+        the complete study and results.
+      </p></noscript
+    >
+  </body>
+</html>
