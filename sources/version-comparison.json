@@ -1,0 +1,12 @@
+{
+  "url": "https://opencryptology.org/2026/1677.pdf",
+  "sha256": "c500ac6bb6f17148c4095bbc87381317f4c0de08e8a1656def33283b2aa52abf",
+  "author_pdf_sha256": "9024ab446185e5330202b6fb5e65d93a225da78909b24e124d831370eab2645b",
+  "byte_equal": false,
+  "mirror_version_label": "2026-11-12 verified upload",
+  "checked_date": "2026-12-13",
+  "note": "Mirror metadata is a version label, not proof of author endorsement or an exhaustive errata search",
+  "text_diff_lines_reviewed": 528,
+  "relevant_instruction_order_unchanged": true,
+  "comparison_scope": "Full extracted-text diff reviewed; definition-symbol extraction and layout differences, not an exhaustive errata search"
+}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+sources/*.pdf
+sources/paper.txt
+sources/*.png
